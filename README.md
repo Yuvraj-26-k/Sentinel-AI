@@ -504,3 +504,12 @@ The tests cover platform adapters, detection, anomaly scoring, incident
 persistence, rotation, CLI behavior, and evidence validation. They cannot
 verify operating-system audit settings, real firewall behavior, permissions,
 or production incident response.
+
+## Recon (attack-surface discovery)
+
+Scope-gated discovery of subdomains and web services using certificate transparency, DNS, and HTTP/TLS probing. Standard library only.
+
+    python recon.py example.com --scope scope.txt --confirm-authorized --md report.md
+
+Only run against systems you own or have written permission to test.
+
