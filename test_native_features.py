@@ -1,10 +1,9 @@
 import contextlib
 import io
-import json
 import socket
 import threading
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import scanner
 
@@ -71,28 +70,6 @@ class NativeFeaturesTests(unittest.TestCase):
             server.join(timeout=5)
             self.assertEqual(evidence['protocol_observed'], 'ssh')
             self.assertIn('Ubuntu', evidence['banner'])
-
-    def test_ai_payload_is_bounded_and_text_separated_from_instructions(self):
-        report = {'target': 'localhost', 'counts': {'open': 201, 'closed': 50000},
-                  'ports': [{'port': p, 'state': 'open'} for p in range(1, 202)] + [{'port': 300, 'state': 'closed'}]}
-        response = MagicMock()
-        response.__enter__.return_value.read.return_value = json.dumps({'candidates': [{'content': {'parts': [{'text': 'Review port 22.'}]}}]}).encode()
-        with patch.dict('os.environ', {'GEMINI_API_KEY': 'fake-test-key'}), patch('scanner.urllib.request.urlopen', return_value=response) as request:
-            self.assertEqual(scanner.ai_summary(report), 'Review port 22.')
-        payload = json.loads(request.call_args.args[0].data)
-        self.assertIn('untrusted data', payload['systemInstruction']['parts'][0]['text'])
-        data = json.loads(payload['contents'][0]['parts'][0]['text'])
-        self.assertEqual(len(data['open_ports']), 200)
-        self.assertEqual(data['omitted_open_ports'], 1)
-        self.assertEqual(data['counts']['closed'], 50000)
-        self.assertNotIn('fake-test-key', request.call_args.args[0].full_url)
-
-    def test_empty_ai_response_fails_to_local_fallback(self):
-        response = MagicMock()
-        response.__enter__.return_value.read.return_value = b'{"candidates":[{"content":{"parts":[{"text":""}]}}]}'
-        with patch.dict('os.environ', {'GEMINI_API_KEY': 'fake'}), patch('scanner.urllib.request.urlopen', return_value=response):
-            with self.assertRaisesRegex(ValueError, 'no summary'):
-                scanner.ai_summary({'ports': []})
 
     def test_no_nmap_backend_option_and_invalid_retries(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

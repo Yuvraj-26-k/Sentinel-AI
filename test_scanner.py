@@ -64,16 +64,6 @@ class ScannerTests(unittest.TestCase):
                 scanner.main(['localhost', '-o', str(path)])
             self.assertEqual(json.loads(path.read_text()), report)
 
-    def test_no_cloud_call_without_ai_and_fallback(self):
-        report = {'target': 'localhost', 'ports': []}
-        with patch('scanner.scan', return_value=report), patch('scanner.ai_summary', side_effect=RuntimeError()) as ai:
-            with contextlib.redirect_stdout(io.StringIO()):
-                scanner.main(['localhost', '--json'])
-            ai.assert_not_called()
-            with patch.dict('os.environ', {'GEMINI_API_KEY': 'test'}), contextlib.redirect_stdout(io.StringIO()) as output:
-                scanner.main(['localhost', '--json', '--ai'])
-            self.assertIn('ai_error', json.loads(output.getvalue()))
-
     def test_module_command_without_site_packages(self):
         result = subprocess.run([sys.executable, '-S', '-m', 'sentinel', 'scan', '--help'], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -1,25 +1,26 @@
-# Contributing to Sentinel-AI
+# Contributing to Sentinel
 
-Start with a small, reproducible issue or a focused pull request. Describe the
-current behavior, expected behavior, Python/OS versions and a minimal example.
-Remove secrets, real scan targets and private telemetry from examples.
+Start with a small, reproducible issue or a focused pull request. Describe the current
+behavior, expected behavior, Python and OS versions, and a minimal example. Remove real
+scan targets and private reports from examples.
 
 ## Local development
 
-Python 3.10+ can run the scanner and its tests without installing the full
-monitoring stack:
+Python 3.10+ is all you need; there are no dependencies.
 
 ```sh
-python -m unittest -v test_scanner.py test_native_features.py
+python -m unittest discover -p "test_*.py"
 python -m sentinel scan 127.0.0.1 -p 22,80,443
 ```
 
-The loopback tests create local listeners and need permission to connect to
-localhost. They do not require an AI key or contact an AI provider. To work on
-monitoring, install the package in a virtual environment with `python -m pip
-install -e .`, then run `python -m unittest -v test_sentinel.py`.
+The tests use loopback listeners, local HTTP servers and in-memory binaries. They never
+contact external hosts.
 
-Keep measured results separate from guesses and AI text. Cover changes to
-network states, parsing or AI data sharing with targeted tests. Explain what
-you tested and any limitations in the pull request. Never add API keys or
-private scan reports to a commit. Scan only authorized systems.
+## Guidelines
+
+- Keep the standard-library-only rule.
+- Keep measured results separate from guesses, and label heuristics as heuristics.
+- New checks need tests, including a false-positive case where practical.
+- Active exploitation, payload injection and credential attacks are out of scope.
+- Reports must never overwrite existing files.
+- Scan only authorized systems.

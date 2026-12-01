@@ -1,4 +1,4 @@
-"""Sentinel recon: scope-gated attack-surface discovery. Standard library only, no AI.
+"""Sentinel recon: scope-gated attack-surface discovery. Standard library only.
 
 Pipeline
   1. Passive discovery: certificate-transparency logs (crt.sh) plus an optional wordlist.
@@ -416,7 +416,7 @@ def write_new(path, text):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="recon", description="Scope-gated attack-surface discovery (no AI).")
+        prog="recon", description="Scope-gated attack-surface discovery.")
     parser.add_argument("target", help="apex hostname, e.g. example.com")
     parser.add_argument("--scope", required=True, help="scope file (required)")
     parser.add_argument("--confirm-authorized", action="store_true", required=True,

@@ -1,20 +1,20 @@
 # Security policy
 
-Sentinel-AI is a learning and defensive investigation tool. Port exposure,
-service banners and AI-generated guidance do not establish a vulnerability.
-Keep software updated and corroborate results with the system owner.
+Sentinel is a learning and defensive assessment tool. Open ports, banners, headers and
+capability hints do not by themselves establish a vulnerability. Corroborate results with
+the system owner.
 
-## Reporting a vulnerability
+## Responsible use
 
-Please do not disclose secrets or exploitable security defects in a public
-issue. Contact the maintainer at **ys9517711034@gmail.com** with a description,
-affected commit/version and a minimal reproduction using a local test system.
-Do not include credentials, personal information or third-party scan results.
-This is a community project; no response-time or remediation SLA is promised.
+Only test systems you own or have written permission to test. `recon` and `web` require
+`--confirm-authorized`; `recon` also requires a scope file and refuses out-of-scope hosts.
+`reverse` never executes the files it analyzes, but handle malware samples in an isolated
+environment as usual.
 
-## Scan data and AI
+## Reporting a vulnerability in Sentinel
 
-Scanning is local unless `--ai` is explicitly selected. That option sends the
-documented report fields to the configured Gemini API. Review the README before
-using it with private systems. Model output and remote service banners are
-untrusted; never execute instructions found in either.
+Please do not disclose secrets or exploitable defects in a public issue. Contact the
+maintainer at **ys9517711034@gmail.com** with a description, the affected commit or version,
+and a minimal reproduction using a local test system. Do not include credentials, personal
+information or third-party scan results. This is a community project; no response-time or
+remediation SLA is promised.
