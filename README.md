@@ -19,6 +19,8 @@ Requires Python 3.10+. Works on Windows, Linux and macOS. Optional install:
 > **Authorized use only.** Scan systems you own or have written permission to test.
 > `recon` and `web` require `--confirm-authorized`, and `recon` also requires a scope file.
 
+Run `python -m sentinel` to open the main menu for local file inspection and help.
+
 ## 1. Network scan: `sentinel scan`
 
 An independent TCP connect scanner with its own socket engine. It does not call Nmap and
