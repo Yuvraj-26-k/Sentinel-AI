@@ -31,8 +31,31 @@ def usage():
     return "\n".join(lines)
 
 
+def interactive_menu():
+    print("+-----------------------------+")
+    print("|       SENTINEL TOOLKIT      |")
+    print("+-----------------------------+")
+    try:
+        while True:
+            choice = input("\n[1] Inspect a local file  [2] Help  [0] Exit\n> ").strip()
+            if choice in {"", "0"}:
+                return 0
+            if choice == "1":
+                filename = input("File path (blank to go back): ").strip()
+                if filename:
+                    main(["reverse", "--", filename])
+            elif choice == "2":
+                print(usage())
+            else:
+                print("Choose 1, 2, or 0.")
+    except (EOFError, KeyboardInterrupt):
+        return 0
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
+    if argv is None and not args and sys.stdin.isatty():
+        return interactive_menu()
     if not args or args[0] in ("-h", "--help", "help"):
         print(usage())
         return 0 if args else 2
